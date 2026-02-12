@@ -29,7 +29,6 @@ public class Lab02HashingProgram {
         scanner.close();
     }
 
-    // Generate SHA-256 hash of file
     public static String hashFile(Path filePath) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
@@ -48,7 +47,6 @@ public class Lab02HashingProgram {
         }
     }
 
-    // Traverse directory and generate hash map
     public static Map<String, String> traverseDirectory(String directoryPath) {
         Map<String, String> hashes = new HashMap<>();
 
@@ -66,7 +64,6 @@ public class Lab02HashingProgram {
         return hashes;
     }
 
-    // Generate JSON file
     public static void generateHashTable(String directoryPath) {
         Map<String, String> hashes = traverseDirectory(directoryPath);
 
@@ -87,7 +84,6 @@ public class Lab02HashingProgram {
         }
     }
 
-    // Read stored JSON into map
     public static Map<String, String> readHashTable() {
         Map<String, String> storedHashes = new HashMap<>();
 
@@ -109,14 +105,12 @@ public class Lab02HashingProgram {
         return storedHashes;
     }
 
-    // Verify hashes
     public static void verifyHashes(String directoryPath) {
         Map<String, String> storedHashes = readHashTable();
         Map<String, String> currentHashes = traverseDirectory(directoryPath);
 
         Set<String> matchedPaths = new HashSet<>();
 
-        // Check for modified, valid, renamed, deleted
         for (String storedPath : storedHashes.keySet()) {
 
             if (currentHashes.containsKey(storedPath)) {
@@ -149,7 +143,6 @@ public class Lab02HashingProgram {
             }
         }
 
-        // Check for new files
         for (String currentPath : currentHashes.keySet()) {
             if (!storedHashes.containsKey(currentPath)) {
                 System.out.println(currentPath + " was added.");
